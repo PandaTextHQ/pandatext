@@ -55,15 +55,15 @@ The package runs on iOS, macOS, Android, Linux and the web.
 
 Each example is a small app, and its README says how to run it.
 
-- [PandaTextApple](PandaTextApple/) is a macOS and iOS app on the Swift package.
-- [PandaTextAndroid](PandaTextAndroid/) is an Android app on the Maven Central library.
-- [PandaTextWebWasm](PandaTextWebWasm/) is a plain web page with no build step.
-- [PandaTextReact](PandaTextReact/) hosts the web view in a React app.
-- [PandaTextElectron](PandaTextElectron/) runs the web view in an Electron window.
-- [PandaTextTLDraw](PandaTextTLDraw/) puts PandaText text on a tldraw canvas.
-- [PandaTextReactNative](PandaTextReactNative/) is a bare React Native app.
-- [PandaTextExpo](PandaTextExpo/) is an Expo development build.
-- [PandaTextFlutter](PandaTextFlutter/) is a Flutter app for macOS, iOS, Android, Linux and the web.
+- [PandaTextApple](PandaTextApple/) ([docs](https://pandatext.dev/docs/apple/)) is a macOS and iOS app on the Swift package.
+- [PandaTextAndroid](PandaTextAndroid/) ([docs](https://pandatext.dev/docs/android/)) is an Android app on the Maven Central library.
+- [PandaTextWebWasm](PandaTextWebWasm/) ([docs](https://pandatext.dev/docs/web/)) is a plain web page with no build step.
+- [PandaTextReact](PandaTextReact/) ([docs](https://pandatext.dev/docs/react/)) hosts the web view in a React app.
+- [PandaTextElectron](PandaTextElectron/) ([docs](https://pandatext.dev/docs/electron/)) runs the web view in an Electron window.
+- [PandaTextTLDraw](PandaTextTLDraw/) ([docs](https://pandatext.dev/docs/tldraw/)) puts PandaText text on a tldraw canvas.
+- [PandaTextReactNative](PandaTextReactNative/) ([docs](https://pandatext.dev/docs/reactnative/)) is a bare React Native app.
+- [PandaTextExpo](PandaTextExpo/) ([docs](https://pandatext.dev/docs/expo/)) is an Expo development build.
+- [PandaTextFlutter](PandaTextFlutter/) ([docs](https://pandatext.dev/docs/flutter/)) is a Flutter app for macOS, iOS, Android, Linux and the web.
 
 All of them except PandaTextTLDraw read the demo fonts from [`SharedFonts`](SharedFonts/). If you copy one of them somewhere else, take that folder along.
 
