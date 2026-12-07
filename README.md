@@ -2,6 +2,8 @@
 
 PandaText is a text engine with native text views. The documentation is at [pandatext.dev](https://pandatext.dev).
 
+[![Watch the PandaText promo video](https://img.youtube.com/vi/-YDLR3ltmbA/sddefault.jpg)](https://www.youtube.com/watch?v=-YDLR3ltmbA)
+
 ## Install
 
 ### iOS and macOS
