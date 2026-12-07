@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "PandaTextExpo",
+    "slug": "pandatext-expo-example",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "dev.pandatext.expo.example",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "dev.pandatext.expo.example",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "@pandatext/react-native",
+        {
+          "fonts": [
+            "../SharedFonts/NotoSans-Regular.woff2",
+            "../SharedFonts/NotoSans-Bold.woff2",
+            "../SharedFonts/NotoSans-Italic.woff2",
+            "../SharedFonts/NotoSans-BoldItalic.woff2",
+            "../SharedFonts/NotoSansJP-Regular.woff2",
+            "../SharedFonts/NotoSansSC-Regular.woff2",
+            "../SharedFonts/NotoSansKR-Regular.woff2",
+            "../SharedFonts/NotoNaskhArabic-Regular.woff2",
+            "../SharedFonts/NotoSansHebrew-Regular.woff2",
+            "../SharedFonts/NotoSansThai-Regular.woff2",
+            "../SharedFonts/NotoColorEmoji.woff2"
+          ]
+        }
+      ]
+    ]
+  }
+}

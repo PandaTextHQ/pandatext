@@ -1,0 +1,17 @@
+name: pandatext_example
+description: PandaTextView in a Flutter app.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.10.0
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.12.0
+  pandatext: ^0.1.0
+
+flutter:
+  assets:
+    - assets/SharedFonts/
+    - assets/images/

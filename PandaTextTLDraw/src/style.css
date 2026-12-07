@@ -1,0 +1,15 @@
+html,
+body,
+#root,
+.panda-tldraw-container {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+}
+
+.panda-tldraw-error {
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+}

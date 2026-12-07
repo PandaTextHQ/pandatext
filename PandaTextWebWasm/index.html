@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PandaText WebAssembly</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./node_modules/@pandatext/textview/src/PandaTextView.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@pandatext/core": "./node_modules/@pandatext/core/index.js",
+          "@pandatext/textview": "./node_modules/@pandatext/textview/src/PandaTextView.js"
+        }
+      }
+    </script>
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <header class="toolbar">
+      <h1>PandaText</h1>
+      <button id="print" type="button">Print</button>
+    </header>
+    <div id="editor"></div>
+    <p id="status" class="status" role="status"></p>
+  </body>
+</html>

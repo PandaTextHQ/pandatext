@@ -1,0 +1,10 @@
+analyzer:
+  exclude:
+    - build/**
+    - ios/**
+    - macos/**
+    - android/**
+    - web/**
+    - linux/**
+formatter:
+  page_width: 120

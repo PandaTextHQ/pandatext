@@ -1,0 +1,72 @@
+# PandaText
+
+PandaText is a text engine with native text views. The documentation is at [pandatext.dev](https://pandatext.dev).
+
+## Install
+
+### iOS and macOS
+
+Add the Swift package and use its `PandaTextView` product. It needs iOS 18 or later, or macOS 15 or later.
+
+```swift
+.package(url: "https://github.com/PandaTextHQ/PandaText-apple", exact: "0.1.0")
+```
+
+### Android
+
+The view is on Maven Central and needs Android 8.0 (API 26) or later.
+
+```kotlin
+implementation("dev.pandatext:PandaTextView:0.1.0")
+```
+
+### Web and Electron
+
+```sh
+npm install @pandatext/textview
+```
+
+### tldraw
+
+```sh
+npm install @pandatext/tldraw
+```
+
+### React Native and Expo
+
+```sh
+npm install @pandatext/react-native
+```
+
+It needs iOS 18 or later and Android 8.0 (API 26) or later. With Expo you need a development build, because Expo Go can't run it.
+
+### Flutter
+
+```yaml
+dependencies:
+  pandatext: ^0.1.0
+```
+
+The package runs on iOS, macOS, Android, Linux and the web.
+
+## Examples
+
+Each example is a small app, and its README says how to run it.
+
+- [PandaTextApple](PandaTextApple/) is a macOS and iOS app on the Swift package.
+- [PandaTextAndroid](PandaTextAndroid/) is an Android app on the Maven Central library.
+- [PandaTextWebWasm](PandaTextWebWasm/) is a plain web page with no build step.
+- [PandaTextReact](PandaTextReact/) hosts the web view in a React app.
+- [PandaTextElectron](PandaTextElectron/) runs the web view in an Electron window.
+- [PandaTextTLDraw](PandaTextTLDraw/) puts PandaText text on a tldraw canvas.
+- [PandaTextReactNative](PandaTextReactNative/) is a bare React Native app.
+- [PandaTextExpo](PandaTextExpo/) is an Expo development build.
+- [PandaTextFlutter](PandaTextFlutter/) is a Flutter app for macOS, iOS, Android, Linux and the web.
+
+All of them except PandaTextTLDraw read the demo fonts from [`SharedFonts`](SharedFonts/). If you copy one of them somewhere else, take that folder along.
+
+## License
+
+PandaText is under the [PandaText License](https://pandatext.dev/license). It's free in development. In production you need a license key, which is free for a trial or a hobby project and paid for commercial use.
+
+The examples are under the MIT License, in each example's `LICENSE` file. The PandaText packages they install stay under the PandaText License.

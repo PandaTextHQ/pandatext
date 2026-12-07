@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+build/
+dist/
+.gradle/
+.kotlin/
+.cxx/
+.idea/
+local.properties
+DerivedData/
+xcuserdata/
+package-lock.json
+Podfile.lock

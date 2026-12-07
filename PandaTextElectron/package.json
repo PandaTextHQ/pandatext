@@ -1,0 +1,17 @@
+{
+  "name": "pandatext-electron-example",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Electron example running the PandaText web text view in a renderer.",
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron ."
+  },
+  "dependencies": {
+    "@pandatext/core": "0.1.0",
+    "@pandatext/textview": "0.1.0",
+    "electron": "^45.0.0"
+  }
+}

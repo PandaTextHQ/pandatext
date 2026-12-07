@@ -1,0 +1,15 @@
+{
+  "name": "pandatext-web-wasm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser WebAssembly example for PandaText (renderer-backed editable canvas).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8787 --directory .."
+  },
+  "dependencies": {
+    "@pandatext/core": "0.1.0",
+    "@pandatext/textview": "0.1.0"
+  }
+}
