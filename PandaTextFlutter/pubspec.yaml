@@ -13,5 +13,5 @@ dependencies:
 
 flutter:
   assets:
-    - assets/SharedFonts/
+    - assets/Fonts/
     - assets/images/

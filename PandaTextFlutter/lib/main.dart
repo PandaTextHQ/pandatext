@@ -134,7 +134,7 @@ Sample makeSample() {
 Uint8List bytesOf(ByteData data) => data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
 
 Future<PandaTextFont> loadFont(String name) async {
-  final data = await rootBundle.load('assets/SharedFonts/$name');
+  final data = await rootBundle.load('assets/Fonts/$name');
   return PandaTextFont.fromBytes(bytesOf(data));
 }
 

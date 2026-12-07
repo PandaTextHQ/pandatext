@@ -31,8 +31,6 @@ android {
             jvmTarget.set(JvmTarget.JVM_17)
         }
     }
-
-    sourceSets["main"].assets.srcDirs("../../SharedFonts")
 }
 
 dependencies {

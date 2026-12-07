@@ -11,13 +11,13 @@ npm install
 npm run dev
 ```
 
-`npm run dev` serves the repository's root on port 8787. Then open:
+`npm run dev` serves this folder on port 8787. Then open:
 
 ```text
-http://127.0.0.1:8787/PandaTextWebWasm/
+http://127.0.0.1:8787/
 ```
 
-Any static file server over the repository's root works. Opening `index.html` from `file://` doesn't.
+Any static file server over this folder works. Opening `index.html` from `file://` doesn't.
 
 The server listens on every interface, but a LAN address isn't a development host, so the page shows the watermark there.
 

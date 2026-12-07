@@ -65,8 +65,6 @@ Each example is a small app, and its README says how to run it.
 - [PandaTextExpo](PandaTextExpo/) ([docs](https://pandatext.dev/docs/expo/)) is an Expo development build.
 - [PandaTextFlutter](PandaTextFlutter/) ([docs](https://pandatext.dev/docs/flutter/)) is a Flutter app for macOS, iOS, Android, Linux and the web.
 
-All of them except PandaTextTLDraw read the demo fonts from [`SharedFonts`](SharedFonts/). If you copy one of them somewhere else, take that folder along.
-
 ## License
 
 PandaText is under the [PandaText License](https://pandatext.dev/license). It's free in development. In production you need a license key, which is free for a trial or a hobby project and paid for commercial use.

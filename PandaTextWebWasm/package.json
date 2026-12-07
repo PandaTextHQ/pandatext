@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "dev": "python3 -m http.server 8787 --directory .."
+    "dev": "python3 -m http.server 8787"
   },
   "dependencies": {
     "@pandatext/core": "0.1.0",

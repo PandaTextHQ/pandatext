@@ -108,7 +108,7 @@
 			path = Sources/iOS;
 			sourceTree = "<group>";
 		};
-		250FD1A484D8C355D000613A /* SharedFonts */ = {
+		250FD1A484D8C355D000613A /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
 				0DC93B8A0C8203CEF636E410 /* NotoColorEmoji.woff2 */,
@@ -124,8 +124,7 @@
 				FDED5AD84DFEAE6CF4546957 /* NotoSansThai-Regular.woff2 */,
 				039A21AD8C0DDA5435D6A295 /* OFL-1.1.txt */,
 			);
-			name = SharedFonts;
-			path = ../SharedFonts;
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		432BF95558561832F3157AE3 /* Shared */ = {
@@ -162,7 +161,7 @@
 				2091A667ACF038D8D31C323E /* iOS */,
 				A8B23E8B6CB3B6B1DD2BE876 /* macOS */,
 				432BF95558561832F3157AE3 /* Shared */,
-				250FD1A484D8C355D000613A /* SharedFonts */,
+				250FD1A484D8C355D000613A /* Fonts */,
 				A1B0C0D0E0F0010203040507 /* Images */,
 				483002B73D2300326C091340 /* Products */,
 			);

@@ -25,17 +25,17 @@
         "@pandatext/react-native",
         {
           "fonts": [
-            "../SharedFonts/NotoSans-Regular.woff2",
-            "../SharedFonts/NotoSans-Bold.woff2",
-            "../SharedFonts/NotoSans-Italic.woff2",
-            "../SharedFonts/NotoSans-BoldItalic.woff2",
-            "../SharedFonts/NotoSansJP-Regular.woff2",
-            "../SharedFonts/NotoSansSC-Regular.woff2",
-            "../SharedFonts/NotoSansKR-Regular.woff2",
-            "../SharedFonts/NotoNaskhArabic-Regular.woff2",
-            "../SharedFonts/NotoSansHebrew-Regular.woff2",
-            "../SharedFonts/NotoSansThai-Regular.woff2",
-            "../SharedFonts/NotoColorEmoji.woff2"
+            "./Fonts/NotoSans-Regular.woff2",
+            "./Fonts/NotoSans-Bold.woff2",
+            "./Fonts/NotoSans-Italic.woff2",
+            "./Fonts/NotoSans-BoldItalic.woff2",
+            "./Fonts/NotoSansJP-Regular.woff2",
+            "./Fonts/NotoSansSC-Regular.woff2",
+            "./Fonts/NotoSansKR-Regular.woff2",
+            "./Fonts/NotoNaskhArabic-Regular.woff2",
+            "./Fonts/NotoSansHebrew-Regular.woff2",
+            "./Fonts/NotoSansThai-Regular.woff2",
+            "./Fonts/NotoColorEmoji.woff2"
           ]
         }
       ]
