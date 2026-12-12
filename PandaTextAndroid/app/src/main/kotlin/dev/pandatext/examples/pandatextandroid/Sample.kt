@@ -37,6 +37,7 @@ class Style(
     val italic: Boolean = false,
     val color: Int = 0,
     val backgroundColor: Int = 0,
+    val fontFamily: String? = null,
 )
 
 class Sample {
@@ -61,6 +62,7 @@ class Sample {
                 italic = style.italic,
                 color = style.color,
                 backgroundColor = style.backgroundColor,
+                fontFamily = style.fontFamily,
             )
         }
         markers += PandaTextListMarker(color = gray, listStyle = listStyle)
@@ -76,7 +78,7 @@ fun makeSample(): Sample {
     sample.add("Hamlet, Prince of Denmark", listStyle = ListStyle.DECIMAL)
     sample.add("The Tempest", listStyle = ListStyle.DECIMAL)
     sample.add(sonnet)
-    sample.add("君を夏の日にたとえようか。")
+    sample.add("君を夏の日にたとえようか。", Style(fontFamily = "Japanese"))
     sample.add("هل أقارنك بيوم صيفي؟")
     sample.add("Accents and emoji: café 🇵🇱 🐼")
     sample.add("An image sits on the line \uFFFC like a letter.")

@@ -28,7 +28,7 @@ const paragraphs = [
   { text: "Hamlet, Prince of Denmark", numbered: true },
   { text: "The Tempest", numbered: true },
   { text: sonnet },
-  { text: "君を夏の日にたとえようか。" },
+  { text: "君を夏の日にたとえようか。", style: { fontFamily: "Japanese" } },
   { text: "هل أقارنك بيوم صيفي؟" },
   { text: "Accents and emoji: café 🇵🇱 🐼" },
   { text: "An image sits on the line \uFFFC like a letter." },

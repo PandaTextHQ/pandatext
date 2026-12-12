@@ -17,7 +17,7 @@ fun fontCollection(assets: AssetManager): FontCollection {
                     font("NotoSans-BoldItalic.woff2"),
                 ),
             ),
-            FontFamily(listOf(font("NotoSansJP-Regular.woff2"))),
+            FontFamily(listOf(font("NotoSansJP-Regular.woff2")), name = "Japanese"),
             FontFamily(listOf(font("NotoSansSC-Regular.woff2"))),
             FontFamily(listOf(font("NotoSansKR-Regular.woff2"))),
             FontFamily(listOf(font("NotoNaskhArabic-Regular.woff2"))),

@@ -9,7 +9,7 @@ const families = [
       new URL("../Fonts/NotoSans-BoldItalic.woff2", import.meta.url),
     ],
   },
-  { urls: [new URL("../Fonts/NotoSansJP-Regular.woff2", import.meta.url)] },
+  { urls: [new URL("../Fonts/NotoSansJP-Regular.woff2", import.meta.url)], name: "Japanese" },
   { urls: [new URL("../Fonts/NotoSansSC-Regular.woff2", import.meta.url)] },
   { urls: [new URL("../Fonts/NotoSansKR-Regular.woff2", import.meta.url)] },
   { urls: [new URL("../Fonts/NotoNaskhArabic-Regular.woff2", import.meta.url)] },
@@ -25,9 +25,10 @@ async function loadFont(textEngine: PandaTextEngine, url: URL): Promise<Font> {
 }
 
 export async function loadFontCollection(textEngine: PandaTextEngine): Promise<FontCollection> {
-  const groups = await Promise.all(families.map(async ({ urls, localeList }) => ({
+  const groups = await Promise.all(families.map(async ({ urls, localeList, name }) => ({
     fonts: await Promise.all(urls.map((url) => loadFont(textEngine, url))),
     localeList,
+    name,
   })));
   return textEngine.createCollectionFromFontGroups(groups);
 }

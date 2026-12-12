@@ -12,13 +12,21 @@ const gray = 0x6e6e73ff;
 const highlight = 0xffd60aff;
 
 final class Style {
-  const Style({this.size = 0, this.weight = 400, this.italic = false, this.color = 0, this.backgroundColor = 0});
+  const Style({
+    this.size = 0,
+    this.weight = 400,
+    this.italic = false,
+    this.color = 0,
+    this.backgroundColor = 0,
+    this.fontFamily,
+  });
 
   final double size;
   final int weight;
   final bool italic;
   final int color;
   final int backgroundColor;
+  final String? fontFamily;
 }
 
 final class Paragraph {
@@ -46,7 +54,7 @@ const paragraphs = [
   Paragraph('Hamlet, Prince of Denmark', numbered: true),
   Paragraph('The Tempest', numbered: true),
   Paragraph(sonnet),
-  Paragraph('君を夏の日にたとえようか。'),
+  Paragraph('君を夏の日にたとえようか。', style: Style(fontFamily: 'Japanese')),
   Paragraph('هل أقارنك بيوم صيفي؟'),
   Paragraph('Accents and emoji: café 🇵🇱 🐼'),
   Paragraph('An image sits on the line \uFFFC like a letter.'),
@@ -84,6 +92,7 @@ Sample makeSample() {
           italic: style.italic,
           color: style.color,
           backgroundColor: style.backgroundColor,
+          fontFamily: style.fontFamily,
         ),
       );
     }
@@ -138,14 +147,14 @@ Future<PandaTextFont> loadFont(String name) async {
   return PandaTextFont.fromBytes(bytesOf(data));
 }
 
-Future<PandaTextFontFamily> loadFamily(List<String> names, {String? localeList}) async {
-  return PandaTextFontFamily(await Future.wait(names.map(loadFont)), localeList: localeList);
+Future<PandaTextFontFamily> loadFamily(List<String> names, {String? localeList, String? name}) async {
+  return PandaTextFontFamily(await Future.wait(names.map(loadFont)), localeList: localeList, name: name);
 }
 
 Future<PandaTextFontCollection> loadFonts() async {
   return PandaTextFontCollection(await Future.wait([
     loadFamily(['NotoSans-Regular.woff2', 'NotoSans-Bold.woff2', 'NotoSans-Italic.woff2', 'NotoSans-BoldItalic.woff2']),
-    loadFamily(['NotoSansJP-Regular.woff2']),
+    loadFamily(['NotoSansJP-Regular.woff2'], name: 'Japanese'),
     loadFamily(['NotoSansSC-Regular.woff2']),
     loadFamily(['NotoSansKR-Regular.woff2']),
     loadFamily(['NotoNaskhArabic-Regular.woff2']),

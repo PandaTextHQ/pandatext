@@ -11,6 +11,7 @@ struct Style {
     var italic = false
     var color: UInt32 = 0
     var backgroundColor: UInt32 = 0
+    var fontFamily: String?
 }
 
 struct Sample {
@@ -29,7 +30,8 @@ struct Sample {
         if let style {
             runs.append(PandaTextStyleRun(
                 startOffset: Int32(start), endOffset: Int32(text.utf16.count), size: style.size, weight: style.weight,
-                italic: style.italic, color: style.color, backgroundColor: style.backgroundColor))
+                italic: style.italic, color: style.color, backgroundColor: style.backgroundColor,
+                fontFamily: style.fontFamily))
         }
         markers.append(PandaTextListMarker(color: gray, listStyle: listStyle))
     }
@@ -56,7 +58,7 @@ func makeSample() -> Sample {
     sample.add("Hamlet, Prince of Denmark", listStyle: .decimal)
     sample.add("The Tempest", listStyle: .decimal)
     sample.add(sonnet)
-    sample.add("君を夏の日にたとえようか。")
+    sample.add("君を夏の日にたとえようか。", style: Style(fontFamily: "Japanese"))
     sample.add("هل أقارنك بيوم صيفي؟")
     sample.add("Accents and emoji: café 🇵🇱 🐼")
     sample.add("An image sits on the line \u{FFFC} like a letter.")

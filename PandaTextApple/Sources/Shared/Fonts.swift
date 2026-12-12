@@ -9,7 +9,7 @@ let fontCollection: PandaTextFontCollection = {
                 .bundled("NotoSans-Italic.woff2"),
                 .bundled("NotoSans-BoldItalic.woff2"),
             ]),
-            PandaTextFontFamily(fonts: [.bundled("NotoSansJP-Regular.woff2")]),
+            PandaTextFontFamily(fonts: [.bundled("NotoSansJP-Regular.woff2")], name: "Japanese"),
             PandaTextFontFamily(fonts: [.bundled("NotoSansSC-Regular.woff2")]),
             PandaTextFontFamily(fonts: [.bundled("NotoSansKR-Regular.woff2")]),
             PandaTextFontFamily(fonts: [.bundled("NotoNaskhArabic-Regular.woff2")]),
