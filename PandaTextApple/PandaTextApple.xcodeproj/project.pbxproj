@@ -11,6 +11,8 @@
 		105969579B1540FC59C84F4D /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B081DCE7D9CE9AF32FF4D005 /* SceneDelegate.swift */; };
 		149B5DE06D54D8EA3012BC04 /* NotoSansKR-Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 32278EAFEB27D102FAC876F3 /* NotoSansKR-Regular.woff2 */; };
 		26F1E68A09F049A5CCC05681 /* NotoSansKR-Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = 32278EAFEB27D102FAC876F3 /* NotoSansKR-Regular.woff2 */; };
+		A55E7500A55E7500A55E7502 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A55E7500A55E7500A55E7501 /* Assets.xcassets */; };
+		A55E7500A55E7500A55E7503 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A55E7500A55E7500A55E7501 /* Assets.xcassets */; };
 		2BD2A873C6E50466F5FA231C /* OFL-1.1.txt in Resources */ = {isa = PBXBuildFile; fileRef = 039A21AD8C0DDA5435D6A295 /* OFL-1.1.txt */; };
 		2ED80F1E1889A925F8E91820 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E72C10426991200B1B22B77 /* AppDelegate.swift */; };
 		35DEDBB77F8B30197EA53922 /* NotoSansThai-Regular.woff2 in Resources */ = {isa = PBXBuildFile; fileRef = FDED5AD84DFEAE6CF4546957 /* NotoSansThai-Regular.woff2 */; };
@@ -50,6 +52,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A55E7500A55E7500A55E7501 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		039A21AD8C0DDA5435D6A295 /* OFL-1.1.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-1.1.txt"; sourceTree = "<group>"; };
 		0DC93B8A0C8203CEF636E410 /* NotoColorEmoji.woff2 */ = {isa = PBXFileReference; path = NotoColorEmoji.woff2; sourceTree = "<group>"; };
 		17481FDC4E55108EF2951860 /* NotoSans-Regular.woff2 */ = {isa = PBXFileReference; path = "NotoSans-Regular.woff2"; sourceTree = "<group>"; };
@@ -130,6 +133,7 @@
 		432BF95558561832F3157AE3 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
+				A55E7500A55E7500A55E7501 /* Assets.xcassets */,
 				FA9B1C6FE96A1432C4E575C7 /* Fonts.swift */,
 				5AAA8240E99BAA1515BB4E25 /* Sample.swift */,
 			);
@@ -278,6 +282,7 @@
 				26F1E68A09F049A5CCC05681 /* NotoSansKR-Regular.woff2 in Resources */,
 				C2054972E7E20CA38C2C7D13 /* NotoSansSC-Regular.woff2 in Resources */,
 				AEBB877857C980EE4001B06B /* NotoSansThai-Regular.woff2 in Resources */,
+				A55E7500A55E7500A55E7502 /* Assets.xcassets in Resources */,
 				2BD2A873C6E50466F5FA231C /* OFL-1.1.txt in Resources */,
 				A1B0C0D0E0F0010203040503 /* wave.png in Resources */,
 				A1B0C0D0E0F0010203040504 /* abstract.png in Resources */,
@@ -299,6 +304,7 @@
 				149B5DE06D54D8EA3012BC04 /* NotoSansKR-Regular.woff2 in Resources */,
 				91CA53DEE7AA159F400DDABE /* NotoSansSC-Regular.woff2 in Resources */,
 				35DEDBB77F8B30197EA53922 /* NotoSansThai-Regular.woff2 in Resources */,
+				A55E7500A55E7500A55E7503 /* Assets.xcassets in Resources */,
 				D68EA7736E6389653CFF3E9A /* OFL-1.1.txt in Resources */,
 				A1B0C0D0E0F0010203040505 /* wave.png in Resources */,
 				A1B0C0D0E0F0010203040506 /* abstract.png in Resources */,

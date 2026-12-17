@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 const EXAMPLES_ROOT = resolve(import.meta.dirname, "..");
 const PAGE_ORIGIN = "app://pandatext";
 const PAGE_URL = `${PAGE_ORIGIN}/PandaTextElectron/index.html`;
+const ICON = join(import.meta.dirname, "icon.png");
 const CLIPBOARD_PERMISSIONS = new Set(["clipboard-read", "clipboard-sanitized-write"]);
 
 protocol.registerSchemesAsPrivileged([
@@ -94,6 +95,7 @@ function createWindow() {
   const window = new BrowserWindow({
     width: 1024,
     height: 768,
+    icon: ICON,
     webPreferences: {
       sandbox: true,
       contextIsolation: true,
@@ -110,6 +112,7 @@ app.whenReady().then(() => {
   protocol.handle("app", handleAppRequest);
   allowClipboard();
   installApplicationMenu();
+  app.dock?.setIcon(ICON);
   createWindow();
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
