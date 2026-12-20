@@ -10,6 +10,7 @@ const fontSize = 16.0;
 const markerGap = 6.0;
 const gray = 0x6e6e73ff;
 const highlight = 0xffd60aff;
+const outline = 0x007affff;
 
 final class Style {
   const Style({
@@ -18,6 +19,14 @@ final class Style {
     this.italic = false,
     this.color = 0,
     this.backgroundColor = 0,
+    this.backgroundTopEdge = PandaTextBackgroundTopEdge.ascender,
+    this.backgroundTopEdgeLength = 0,
+    this.backgroundBottomEdge = PandaTextBackgroundBottomEdge.descender,
+    this.backgroundBottomEdgeLength = 0,
+    this.backgroundExtent = 0,
+    this.backgroundCornerRadius = 0,
+    this.backgroundStrokeWidth = 0,
+    this.backgroundStrokeColor = 0,
     this.fontFamily,
   });
 
@@ -26,6 +35,14 @@ final class Style {
   final bool italic;
   final int color;
   final int backgroundColor;
+  final PandaTextBackgroundTopEdge backgroundTopEdge;
+  final double backgroundTopEdgeLength;
+  final PandaTextBackgroundBottomEdge backgroundBottomEdge;
+  final double backgroundBottomEdgeLength;
+  final double backgroundExtent;
+  final double backgroundCornerRadius;
+  final double backgroundStrokeWidth;
+  final int backgroundStrokeColor;
   final String? fontFamily;
 }
 
@@ -48,9 +65,31 @@ const sonnet =
 
 const paragraphs = [
   Paragraph('The Complete Works of William Shakespeare', style: Style(size: 32, weight: 700)),
-  Paragraph('by William Shakespeare', style: Style(size: 18, italic: true, color: gray)),
-  Paragraph('Contents', style: Style(size: 20, weight: 700, backgroundColor: highlight)),
-  Paragraph('The Sonnets', numbered: true),
+  Paragraph(
+    'by William Shakespeare',
+    style: Style(
+      size: 18,
+      italic: true,
+      color: gray,
+      backgroundExtent: 3,
+      backgroundCornerRadius: 4,
+      backgroundStrokeWidth: 1,
+      backgroundStrokeColor: outline,
+    ),
+  ),
+  Paragraph(
+    'Contents',
+    style: Style(
+      size: 20,
+      weight: 700,
+      backgroundColor: highlight,
+      backgroundTopEdge: PandaTextBackgroundTopEdge.capHeight,
+      backgroundBottomEdge: PandaTextBackgroundBottomEdge.baseline,
+      backgroundExtent: 3,
+      backgroundCornerRadius: 5,
+    ),
+  ),
+  Paragraph('The Sonnets', style: Style(backgroundColor: highlight), numbered: true),
   Paragraph('Hamlet, Prince of Denmark', numbered: true),
   Paragraph('The Tempest', numbered: true),
   Paragraph(sonnet),
@@ -92,6 +131,14 @@ Sample makeSample() {
           italic: style.italic,
           color: style.color,
           backgroundColor: style.backgroundColor,
+          backgroundTopEdge: style.backgroundTopEdge,
+          backgroundTopEdgeLength: style.backgroundTopEdgeLength,
+          backgroundBottomEdge: style.backgroundBottomEdge,
+          backgroundBottomEdgeLength: style.backgroundBottomEdgeLength,
+          backgroundExtent: style.backgroundExtent,
+          backgroundCornerRadius: style.backgroundCornerRadius,
+          backgroundStrokeWidth: style.backgroundStrokeWidth,
+          backgroundStrokeColor: style.backgroundStrokeColor,
           fontFamily: style.fontFamily,
         ),
       );

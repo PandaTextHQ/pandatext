@@ -1,4 +1,6 @@
 import {
+  BackgroundBottomEdge,
+  BackgroundTopEdge,
   FloatingAnchorMode,
   FloatingHorizontalAlignment,
   ListStyle,
@@ -19,6 +21,7 @@ export interface SampleDocument {
 
 const gray = 0x6e6e73ff;
 const highlight = 0xffd60aff;
+const outline = 0x007affff;
 
 const sonnet =
   "Shall I compare thee to a summer’s day? Thou art more lovely and more temperate. " +
@@ -31,9 +34,16 @@ const sonnet =
 
 const paragraphs: { text: string; style?: Omit<PandaTextStyleRunInit, "startOffset" | "endOffset">; numbered?: boolean }[] = [
   { text: "The Complete Works of William Shakespeare", style: { size: 32, weight: 700 } },
-  { text: "by William Shakespeare", style: { size: 18, italic: true, color: gray } },
-  { text: "Contents", style: { size: 20, weight: 700, backgroundColor: highlight } },
-  { text: "The Sonnets", numbered: true },
+  { text: "by William Shakespeare", style: {
+    size: 18, italic: true, color: gray, backgroundExtent: 3, backgroundCornerRadius: 4,
+    backgroundStrokeWidth: 1, backgroundStrokeColor: outline,
+  } },
+  { text: "Contents", style: {
+    size: 20, weight: 700, backgroundColor: highlight,
+    backgroundTopEdge: BackgroundTopEdge.CAP_HEIGHT, backgroundBottomEdge: BackgroundBottomEdge.BASELINE,
+    backgroundExtent: 3, backgroundCornerRadius: 5,
+  } },
+  { text: "The Sonnets", style: { backgroundColor: highlight }, numbered: true },
   { text: "Hamlet, Prince of Denmark", numbered: true },
   { text: "The Tempest", numbered: true },
   { text: sonnet },

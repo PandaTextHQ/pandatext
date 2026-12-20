@@ -11,6 +11,14 @@ struct Style {
     var italic = false
     var color: UInt32 = 0
     var backgroundColor: UInt32 = 0
+    var backgroundTopEdge = PandaTextBackgroundTopEdge.ascender
+    var backgroundTopEdgeLength: Float = 0
+    var backgroundBottomEdge = PandaTextBackgroundBottomEdge.descender
+    var backgroundBottomEdgeLength: Float = 0
+    var backgroundExtent: Float = 0
+    var backgroundCornerRadius: Float = 0
+    var backgroundStrokeWidth: Float = 0
+    var backgroundStrokeColor: UInt32 = 0
     var fontFamily: String?
 }
 
@@ -31,7 +39,12 @@ struct Sample {
             runs.append(PandaTextStyleRun(
                 startOffset: Int32(start), endOffset: Int32(text.utf16.count), size: style.size, weight: style.weight,
                 italic: style.italic, color: style.color, backgroundColor: style.backgroundColor,
-                fontFamily: style.fontFamily))
+                backgroundTopEdge: style.backgroundTopEdge, backgroundTopEdgeLength: style.backgroundTopEdgeLength,
+                backgroundBottomEdge: style.backgroundBottomEdge,
+                backgroundBottomEdgeLength: style.backgroundBottomEdgeLength,
+                backgroundExtent: style.backgroundExtent, backgroundCornerRadius: style.backgroundCornerRadius,
+                backgroundStrokeWidth: style.backgroundStrokeWidth,
+                backgroundStrokeColor: style.backgroundStrokeColor, fontFamily: style.fontFamily))
         }
         markers.append(PandaTextListMarker(color: gray, listStyle: listStyle))
     }
@@ -39,6 +52,7 @@ struct Sample {
 
 private let gray: UInt32 = 0x6e6e73ff
 private let highlight: UInt32 = 0xffd60aff
+private let outline: UInt32 = 0x007affff
 
 private let sonnet =
     "Shall I compare thee to a summer’s day? Thou art more lovely and more temperate. " +
@@ -52,9 +66,13 @@ private let sonnet =
 func makeSample() -> Sample {
     var sample = Sample()
     sample.add("The Complete Works of William Shakespeare", style: Style(size: 32, weight: 700))
-    sample.add("by William Shakespeare", style: Style(size: 18, italic: true, color: gray))
-    sample.add("Contents", style: Style(size: 20, weight: 700, backgroundColor: highlight))
-    sample.add("The Sonnets", listStyle: .decimal)
+    sample.add("by William Shakespeare", style: Style(
+        size: 18, italic: true, color: gray, backgroundExtent: 3, backgroundCornerRadius: 4,
+        backgroundStrokeWidth: 1, backgroundStrokeColor: outline))
+    sample.add("Contents", style: Style(
+        size: 20, weight: 700, backgroundColor: highlight, backgroundTopEdge: .capHeight,
+        backgroundBottomEdge: .baseline, backgroundExtent: 3, backgroundCornerRadius: 5))
+    sample.add("The Sonnets", style: Style(backgroundColor: highlight), listStyle: .decimal)
     sample.add("Hamlet, Prince of Denmark", listStyle: .decimal)
     sample.add("The Tempest", listStyle: .decimal)
     sample.add(sonnet)

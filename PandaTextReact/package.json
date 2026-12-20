@@ -1,6 +1,6 @@
 {
   "name": "pandatext-react-example",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "React example hosting the PandaText web text view in a component.",
   "license": "MIT",
@@ -10,8 +10,8 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@pandatext/core": "0.1.0",
-    "@pandatext/textview": "0.1.0",
+    "@pandatext/core": "0.2.0",
+    "@pandatext/textview": "0.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

@@ -1,6 +1,8 @@
 import { Image, StatusBar, StyleSheet, Text } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import {
+  BackgroundBottomEdge,
+  BackgroundTopEdge,
   FloatingAnchorMode,
   FloatingHorizontalAlignment,
   ListStyle,
@@ -17,6 +19,7 @@ import { fonts } from './fonts';
 
 const gray = 0x6e6e73ff;
 const highlight = 0xffd60aff;
+const outline = 0x007affff;
 const waveId = 'b1f4c7a0-2d3e-4f50-8a61-7c9d0e1f2a3b';
 const abstractId = 'c2e5d8b1-3e4f-4a61-9b72-8d0e1f2a3b4c';
 
@@ -31,9 +34,16 @@ const sonnet =
 
 const paragraphs = [
   { text: 'The Complete Works of William Shakespeare', style: { size: 32, weight: 700 } },
-  { text: 'by William Shakespeare', style: { size: 18, italic: true, color: gray } },
-  { text: 'Contents', style: { size: 20, weight: 700, backgroundColor: highlight } },
-  { text: 'The Sonnets', numbered: true },
+  { text: 'by William Shakespeare', style: {
+    size: 18, italic: true, color: gray, backgroundExtent: 3, backgroundCornerRadius: 4,
+    backgroundStrokeWidth: 1, backgroundStrokeColor: outline,
+  } },
+  { text: 'Contents', style: {
+    size: 20, weight: 700, backgroundColor: highlight,
+    backgroundTopEdge: BackgroundTopEdge.CAP_HEIGHT, backgroundBottomEdge: BackgroundBottomEdge.BASELINE,
+    backgroundExtent: 3, backgroundCornerRadius: 5,
+  } },
+  { text: 'The Sonnets', style: { backgroundColor: highlight }, numbered: true },
   { text: 'Hamlet, Prince of Denmark', numbered: true },
   { text: 'The Tempest', numbered: true },
   { text: sonnet },

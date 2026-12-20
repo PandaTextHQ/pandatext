@@ -3,6 +3,8 @@ package dev.pandatext.examples.pandatextandroid
 import android.content.res.AssetManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import dev.pandatext.BackgroundBottomEdge
+import dev.pandatext.BackgroundTopEdge
 import dev.pandatext.FloatingAnchorMode
 import dev.pandatext.FloatingHorizontalAlignment
 import dev.pandatext.ListStyle
@@ -21,6 +23,7 @@ const val sampleMarkerGap = 6f
 
 private const val gray = 0x6e6e73ff.toInt()
 private const val highlight = 0xffd60aff.toInt()
+private const val outline = 0x007affff.toInt()
 
 private const val sonnet =
     "Shall I compare thee to a summer’s day? Thou art more lovely and more temperate. " +
@@ -37,6 +40,14 @@ class Style(
     val italic: Boolean = false,
     val color: Int = 0,
     val backgroundColor: Int = 0,
+    val backgroundTopEdge: BackgroundTopEdge = BackgroundTopEdge.ASCENDER,
+    val backgroundTopEdgeLength: Float = 0f,
+    val backgroundBottomEdge: BackgroundBottomEdge = BackgroundBottomEdge.DESCENDER,
+    val backgroundBottomEdgeLength: Float = 0f,
+    val backgroundExtent: Float = 0f,
+    val backgroundCornerRadius: Float = 0f,
+    val backgroundStrokeWidth: Float = 0f,
+    val backgroundStrokeColor: Int = 0,
     val fontFamily: String? = null,
 )
 
@@ -62,6 +73,14 @@ class Sample {
                 italic = style.italic,
                 color = style.color,
                 backgroundColor = style.backgroundColor,
+                backgroundTopEdge = style.backgroundTopEdge,
+                backgroundTopEdgeLength = style.backgroundTopEdgeLength,
+                backgroundBottomEdge = style.backgroundBottomEdge,
+                backgroundBottomEdgeLength = style.backgroundBottomEdgeLength,
+                backgroundExtent = style.backgroundExtent,
+                backgroundCornerRadius = style.backgroundCornerRadius,
+                backgroundStrokeWidth = style.backgroundStrokeWidth,
+                backgroundStrokeColor = style.backgroundStrokeColor,
                 fontFamily = style.fontFamily,
             )
         }
@@ -72,9 +91,31 @@ class Sample {
 fun makeSample(): Sample {
     val sample = Sample()
     sample.add("The Complete Works of William Shakespeare", Style(size = 32f, weight = 700))
-    sample.add("by William Shakespeare", Style(size = 18f, italic = true, color = gray))
-    sample.add("Contents", Style(size = 20f, weight = 700, backgroundColor = highlight))
-    sample.add("The Sonnets", listStyle = ListStyle.DECIMAL)
+    sample.add(
+        "by William Shakespeare",
+        Style(
+            size = 18f,
+            italic = true,
+            color = gray,
+            backgroundExtent = 3f,
+            backgroundCornerRadius = 4f,
+            backgroundStrokeWidth = 1f,
+            backgroundStrokeColor = outline,
+        ),
+    )
+    sample.add(
+        "Contents",
+        Style(
+            size = 20f,
+            weight = 700,
+            backgroundColor = highlight,
+            backgroundTopEdge = BackgroundTopEdge.CAP_HEIGHT,
+            backgroundBottomEdge = BackgroundBottomEdge.BASELINE,
+            backgroundExtent = 3f,
+            backgroundCornerRadius = 5f,
+        ),
+    )
+    sample.add("The Sonnets", Style(backgroundColor = highlight), ListStyle.DECIMAL)
     sample.add("Hamlet, Prince of Denmark", listStyle = ListStyle.DECIMAL)
     sample.add("The Tempest", listStyle = ListStyle.DECIMAL)
     sample.add(sonnet)
