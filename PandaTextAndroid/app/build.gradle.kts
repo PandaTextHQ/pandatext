@@ -34,7 +34,7 @@ android {
 }
 
 dependencies {
-    implementation("dev.pandatext:PandaTextView:0.2.0")
+    implementation("dev.pandatext:PandaTextView:0.2.1")
     implementation("androidx.core:core-ktx:1.18.0")
     implementation("androidx.appcompat:appcompat:1.7.1")
 }

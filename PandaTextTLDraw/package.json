@@ -1,6 +1,6 @@
 {
   "name": "pandatext-tldraw-example",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "tldraw example using @pandatext/tldraw for canvas-rendered and editable text shapes.",
   "license": "MIT",
@@ -10,8 +10,8 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@pandatext/core": "0.2.0",
-    "@pandatext/tldraw": "0.2.0",
+    "@pandatext/core": "0.2.1",
+    "@pandatext/tldraw": "0.2.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tldraw": "^5.0.0"
