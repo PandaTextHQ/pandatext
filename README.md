@@ -13,7 +13,7 @@ PandaText is a technology preview in alpha, and its API can still change.
 Add the Swift package and use its `PandaTextView` product. It needs iOS 18 or later, or macOS 15 or later.
 
 ```swift
-.package(url: "https://github.com/PandaTextHQ/PandaText-apple", exact: "0.2.1")
+.package(url: "https://github.com/PandaTextHQ/PandaText-apple", exact: "0.3.0")
 ```
 
 ### Android
@@ -21,13 +21,19 @@ Add the Swift package and use its `PandaTextView` product. It needs iOS 18 or la
 The view is on Maven Central and needs Android 8.0 (API 26) or later.
 
 ```kotlin
-implementation("dev.pandatext:PandaTextView:0.2.1")
+implementation("dev.pandatext:PandaTextView:0.3.0")
 ```
 
 ### Web and Electron
 
 ```sh
 npm install @pandatext/textview
+```
+
+For a ready-to-use rich text editor with a toolbar, add `@pandatext/rich-text-editor`:
+
+```sh
+npm install @pandatext/core @pandatext/textview @pandatext/rich-text-editor
 ```
 
 ### tldraw
@@ -48,7 +54,7 @@ It needs iOS 18 or later and Android 8.0 (API 26) or later. With Expo you need a
 
 ```yaml
 dependencies:
-  pandatext: ^0.2.1
+  pandatext: ^0.3.0
 ```
 
 The package runs on iOS, macOS, Android, Linux and the web.
