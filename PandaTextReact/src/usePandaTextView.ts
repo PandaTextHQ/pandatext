@@ -40,6 +40,7 @@ export function usePandaTextView(container: RefObject<HTMLElement | null>) {
         styleRuns: runs,
         listMarkers: markers,
         lists,
+        floatingObjects,
         fontSizeCss: 16,
         markerGap: 6,
         objectProvider: {
@@ -48,7 +49,6 @@ export function usePandaTextView(container: RefObject<HTMLElement | null>) {
         reloadEngine: loadEngine,
       });
       textView.document.setInlineObjects(inlineObjects);
-      textView.document.setFloatingObjects(floatingObjects);
       textView.document.clearHistory();
       textView.element.addEventListener("enginelost", (event) => {
         const { detail } = event as CustomEvent<PandaTextViewEngineLostDetail>;

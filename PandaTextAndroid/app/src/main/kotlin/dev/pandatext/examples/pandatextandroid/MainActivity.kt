@@ -59,9 +59,9 @@ class MainActivity : AppCompatActivity() {
         textView.styleRuns = sample.runs
         textView.lists = sample.lists
         textView.listMarkers = sample.markers
+        textView.floatingObjects = sample.floatingObjects
         textView.text = sample.text
         textView.document.setInlineObjects(sample.inlineObjects)
-        textView.document.setFloatingObjects(sample.floatingObjects)
         textView.document.clearHistory()
     }
 }

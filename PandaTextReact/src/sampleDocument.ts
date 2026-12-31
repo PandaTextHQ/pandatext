@@ -53,6 +53,7 @@ const paragraphs: { text: string; style?: Omit<PandaTextStyleRunInit, "startOffs
   { text: "هل أقارنك بيوم صيفي؟" },
   { text: "Accents and emoji: café 🇵🇱 🐼" },
   { text: "An image sits on the line \uFFFC like a letter." },
+  { text: "E = mc2 and H2O" },
 ];
 
 export function buildSampleDocument(): SampleDocument {
@@ -70,6 +71,12 @@ export function buildSampleDocument(): SampleDocument {
       color: gray,
     });
   }
+  const squared = text.indexOf("mc2") + 2;
+  const water = text.indexOf("H2O") + 1;
+  runs.push(
+    { startOffset: squared, endOffset: squared + 1, superscript: 1 },
+    { startOffset: water, endOffset: water + 1, superscript: -1 },
+  );
   const encoder = new TextEncoder();
   const inlineObjects: PandaTextInlineObjectInit[] = [{
     type: "public.png",

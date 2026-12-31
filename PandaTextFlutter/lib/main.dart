@@ -97,6 +97,7 @@ const paragraphs = [
   Paragraph('هل أقارنك بيوم صيفي؟'),
   Paragraph('Accents and emoji: café 🇵🇱 🐼'),
   Paragraph('An image sits on the line \uFFFC like a letter.'),
+  Paragraph('E = mc2 and H2O'),
 ];
 
 final class Sample {
@@ -157,6 +158,12 @@ Sample makeSample() {
     );
   }
   final string = text.toString();
+  final squared = string.indexOf('mc2') + 2;
+  final water = string.indexOf('H2O') + 1;
+  runs.addAll([
+    PandaTextStyleRun(startOffset: squared, endOffset: squared + 1, superscript: 1),
+    PandaTextStyleRun(startOffset: water, endOffset: water + 1, superscript: -1),
+  ]);
   return Sample(
     text: string,
     runs: runs,
@@ -265,7 +272,6 @@ class _PandaTextExampleState extends State<PandaTextExample> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final document = viewKey.currentState!.document;
         document.setInlineObjects(sample.inlineObjects);
-        document.setFloatingObjects(sample.floatingObjects);
         document.clearHistory();
       });
     } catch (error) {
@@ -315,6 +321,7 @@ class _PandaTextExampleState extends State<PandaTextExample> {
                       styleRuns: sample.runs,
                       listMarkers: sample.markers,
                       lists: sample.lists,
+                      floatingObjects: sample.floatingObjects,
                       fontSize: fontSize,
                       markerGap: markerGap,
                       objectImage: imageFor,

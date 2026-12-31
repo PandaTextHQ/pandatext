@@ -83,7 +83,14 @@ func makeSample() -> Sample {
     sample.add("هل أقارنك بيوم صيفي؟")
     sample.add("Accents and emoji: café 🇵🇱 🐼")
     sample.add("An image sits on the line \u{FFFC} like a letter.")
+    sample.add("E = mc2 and H2O")
     let text = sample.text as NSString
+    let squared = Int32(text.range(of: "mc2").location + 2)
+    let water = Int32(text.range(of: "H2O").location + 1)
+    sample.runs += [
+        PandaTextStyleRun(startOffset: squared, endOffset: squared + 1, superscript: 1),
+        PandaTextStyleRun(startOffset: water, endOffset: water + 1, superscript: -1),
+    ]
     sample.inlineObjects = [
         PandaTextInlineObject(
             type: "public.png", width: 72, height: 24, offset: Int32(text.range(of: "\u{FFFC}").location),
@@ -111,9 +118,9 @@ extension PandaTextView {
         styleRuns = sample.runs
         lists = sample.lists
         listMarkers = sample.markers
+        floatingObjects = sample.floatingObjects
         string = sample.text
         document.setInlineObjects(sample.inlineObjects)
-        document.setFloatingObjects(sample.floatingObjects)
         undoManager?.removeAllActions()
     }
 }

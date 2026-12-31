@@ -53,6 +53,7 @@ const paragraphs = [
   { text: 'هل أقارنك بيوم صيفي؟' },
   { text: 'Accents and emoji: café 🇵🇱 🐼' },
   { text: 'An image sits on the line \uFFFC like a letter.' },
+  { text: 'E = mc2 and H2O' },
 ];
 
 function buildSample() {
@@ -75,6 +76,12 @@ function buildSample() {
       listMarkers.push({});
     }
   }
+  const squared = text.indexOf('mc2') + 2;
+  const water = text.indexOf('H2O') + 1;
+  styleRuns.push(
+    { startOffset: squared, endOffset: squared + 1, superscript: 1 },
+    { startOffset: water, endOffset: water + 1, superscript: -1 },
+  );
   const inlineObjects: PandaTextInlineObjectInit[] = [
     {
       type: 'public.png',
@@ -111,7 +118,6 @@ const sample = buildSample();
 
 function setObjects(view: PandaTextViewHandle | null) {
   view?.setInlineObjects(sample.inlineObjects);
-  view?.setFloatingObjects(sample.floatingObjects);
   view?.clearHistory();
 }
 
@@ -130,6 +136,7 @@ export default function App() {
           styleRuns={sample.styleRuns}
           listMarkers={sample.listMarkers}
           lists={sample.lists}
+          floatingObjects={sample.floatingObjects}
           fontSize={16}
           markerGap={6}
           insets={{ leading: 24, top: 24, trailing: 24, bottom: 24 }}

@@ -129,6 +129,11 @@ fun makeSample(): Sample {
     sample.add("هل أقارنك بيوم صيفي؟")
     sample.add("Accents and emoji: café 🇵🇱 🐼")
     sample.add("An image sits on the line \uFFFC like a letter.")
+    sample.add("E = mc2 and H2O")
+    val squared = sample.text.indexOf("mc2") + 2
+    val water = sample.text.indexOf("H2O") + 1
+    sample.runs += PandaTextStyleRun(startOffset = squared, endOffset = squared + 1, superscript = 1)
+    sample.runs += PandaTextStyleRun(startOffset = water, endOffset = water + 1, superscript = -1)
     sample.inlineObjects += PandaTextInlineObject(
         type = "public.png",
         width = 72f,

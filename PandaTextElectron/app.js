@@ -43,6 +43,7 @@ const paragraphs = [
   { text: "هل أقارنك بيوم صيفي؟" },
   { text: "Accents and emoji: café 🇵🇱 🐼" },
   { text: "An image sits on the line \uFFFC like a letter." },
+  { text: "E = mc2 and H2O" },
 ];
 
 function buildSample() {
@@ -60,6 +61,12 @@ function buildSample() {
       color: gray,
     });
   }
+  const squared = text.indexOf("mc2") + 2;
+  const water = text.indexOf("H2O") + 1;
+  runs.push(
+    { startOffset: squared, endOffset: squared + 1, superscript: 1 },
+    { startOffset: water, endOffset: water + 1, superscript: -1 },
+  );
   const encoder = new TextEncoder();
   const inlineObjects = [{
     type: "public.png",
@@ -109,9 +116,9 @@ function show(textView, sample) {
   textView.styleRuns = sample.runs;
   textView.lists = sample.lists;
   textView.listMarkers = sample.markers;
+  textView.floatingObjects = sample.floatingObjects;
   textView.text = sample.text;
   textView.document.setInlineObjects(sample.inlineObjects);
-  textView.document.setFloatingObjects(sample.floatingObjects);
   textView.document.clearHistory();
 }
 
