@@ -27,8 +27,8 @@ final class FormattingToolbar: UIStackView {
                 button("strikethrough") { $0.toggleStrikethrough() },
             ],
             [
-                button("list.bullet") { $0.toggleList(PandaTextListMarker(listStyle: .disc)) },
-                button("list.number") { $0.toggleList(PandaTextListMarker(text: ".", listStyle: .decimal)) },
+                button("list.bullet") { $0.toggleList(PandaTextListLevel(style: .disc)) },
+                button("list.number") { $0.toggleList(PandaTextListLevel(style: .decimal, suffix: ".")) },
             ],
             [
                 button("text.alignleft") { $0.align(.left) },
@@ -65,18 +65,25 @@ final class FormattingToolbar: UIStackView {
 }
 
 private extension PandaTextView {
-    func toggleList(_ marker: PandaTextListMarker) {
+    func toggleList(_ level: PandaTextListLevel) {
         var markers = document.markers
         if markers.isEmpty {
             markers = Array(repeating: PandaTextListMarker(text: ""), count: document.blockCount)
         }
         let block = document.blockAt(textSelection.location)
-        if markers[block].listStyle == marker.listStyle {
-            markers[block] = PandaTextListMarker()
-        } else {
-            markers[block] = marker
+        let sameLists = document.lists.filter { $0.levels[0].style == level.style }
+        func sameList(at block: Int) -> PandaTextList? {
+            guard markers.indices.contains(block) else { return nil }
+            return sameLists.first { $0.id == markers[block].list }
         }
-        setListMarkers(markers, actionName: "List")
+        if sameList(at: block) != nil {
+            markers[block] = PandaTextListMarker()
+            setListMarkers(markers, actionName: "List")
+        } else {
+            let list = sameList(at: block - 1) ?? sameList(at: block + 1) ?? PandaTextList(id: UUID(), levels: [level])
+            markers[block] = PandaTextListMarker(list: list.id)
+            setListMarkers(markers, lists: [list], actionName: "List")
+        }
     }
 
     func align(_ alignment: PandaTextAlignment) {

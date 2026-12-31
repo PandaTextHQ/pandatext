@@ -10,6 +10,8 @@ import dev.pandatext.FloatingHorizontalAlignment
 import dev.pandatext.ListStyle
 import dev.pandatext.PandaTextFloatingObject
 import dev.pandatext.PandaTextInlineObject
+import dev.pandatext.PandaTextList
+import dev.pandatext.PandaTextListLevel
 import dev.pandatext.PandaTextListMarker
 import dev.pandatext.PandaTextObjectProvider
 import dev.pandatext.PandaTextPathCommand
@@ -17,6 +19,7 @@ import dev.pandatext.PandaTextPlacedObject
 import dev.pandatext.PandaTextStyleRun
 import dev.pandatext.PandaTextView
 import dev.pandatext.PathCommandKind
+import java.util.UUID
 
 const val sampleFontSize = 16f
 const val sampleMarkerGap = 6f
@@ -51,14 +54,17 @@ class Style(
     val fontFamily: String? = null,
 )
 
+private val contents = PandaTextList(UUID.randomUUID(), listOf(PandaTextListLevel(ListStyle.DECIMAL)))
+
 class Sample {
     var text = ""
     val runs = mutableListOf<PandaTextStyleRun>()
     val markers = mutableListOf<PandaTextListMarker>()
+    val lists = listOf(contents)
     val inlineObjects = mutableListOf<PandaTextInlineObject>()
     val floatingObjects = mutableListOf<PandaTextFloatingObject>()
 
-    fun add(paragraph: String, style: Style? = null, listStyle: ListStyle = ListStyle.NONE) {
+    fun add(paragraph: String, style: Style? = null, isNumbered: Boolean = false) {
         if (text.isNotEmpty()) {
             text += "\n"
         }
@@ -84,7 +90,7 @@ class Sample {
                 fontFamily = style.fontFamily,
             )
         }
-        markers += PandaTextListMarker(color = gray, listStyle = listStyle)
+        markers += PandaTextListMarker(color = gray, list = if (isNumbered) contents.id else null)
     }
 }
 
@@ -115,9 +121,9 @@ fun makeSample(): Sample {
             backgroundCornerRadius = 5f,
         ),
     )
-    sample.add("The Sonnets", Style(backgroundColor = highlight), ListStyle.DECIMAL)
-    sample.add("Hamlet, Prince of Denmark", listStyle = ListStyle.DECIMAL)
-    sample.add("The Tempest", listStyle = ListStyle.DECIMAL)
+    sample.add("The Sonnets", Style(backgroundColor = highlight), isNumbered = true)
+    sample.add("Hamlet, Prince of Denmark", isNumbered = true)
+    sample.add("The Tempest", isNumbered = true)
     sample.add(sonnet)
     sample.add("君を夏の日にたとえようか。", Style(fontFamily = "Japanese"))
     sample.add("هل أقارنك بيوم صيفي؟")

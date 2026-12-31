@@ -100,14 +100,20 @@ const paragraphs = [
 ];
 
 final class Sample {
-  const Sample({required this.text, required this.runs, required this.markers, required this.inlineObjects, required this.floatingObjects});
+  const Sample({required this.text, required this.runs, required this.markers, required this.lists, required this.inlineObjects, required this.floatingObjects});
 
   final String text;
   final List<PandaTextStyleRun> runs;
   final List<PandaTextListMarker> markers;
+  final List<PandaTextList> lists;
   final List<PandaTextInlineObject> inlineObjects;
   final List<PandaTextFloatingObject> floatingObjects;
 }
+
+const contents = PandaTextList(
+  id: 'd3f6e9c2-4f50-4b72-8c83-9e1f2a3b4c5d',
+  levels: [PandaTextListLevel(style: PandaTextListStyle.decimal)],
+);
 
 Sample makeSample() {
   final text = StringBuffer();
@@ -145,7 +151,7 @@ Sample makeSample() {
     }
     markers.add(
       PandaTextListMarker(
-        listStyle: paragraph.numbered ? PandaTextListStyle.decimal : PandaTextListStyle.none,
+        list: paragraph.numbered ? contents.id : null,
         color: gray,
       ),
     );
@@ -155,6 +161,7 @@ Sample makeSample() {
     text: string,
     runs: runs,
     markers: markers,
+    lists: const [contents],
     inlineObjects: [
       PandaTextInlineObject(
         type: 'public.png',
@@ -307,6 +314,7 @@ class _PandaTextExampleState extends State<PandaTextExample> {
                       text: sample.text,
                       styleRuns: sample.runs,
                       listMarkers: sample.markers,
+                      lists: sample.lists,
                       fontSize: fontSize,
                       markerGap: markerGap,
                       objectImage: imageFor,

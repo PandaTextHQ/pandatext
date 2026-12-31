@@ -57,6 +57,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun show(sample: Sample) {
         textView.styleRuns = sample.runs
+        textView.lists = sample.lists
         textView.listMarkers = sample.markers
         textView.text = sample.text
         textView.document.setInlineObjects(sample.inlineObjects)

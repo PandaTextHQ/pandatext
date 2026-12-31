@@ -30,7 +30,7 @@ export function usePandaTextView(container: RefObject<HTMLElement | null>) {
         return;
       }
 
-      const { text, runs, markers, inlineObjects, floatingObjects } = buildSampleDocument();
+      const { text, runs, markers, lists, inlineObjects, floatingObjects } = buildSampleDocument();
       const decoder = new TextDecoder();
       const textView = new PandaTextView({
         verticallyResizable: false,
@@ -39,6 +39,7 @@ export function usePandaTextView(container: RefObject<HTMLElement | null>) {
         text,
         styleRuns: runs,
         listMarkers: markers,
+        lists,
         fontSizeCss: 16,
         markerGap: 6,
         objectProvider: {

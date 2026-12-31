@@ -47,6 +47,7 @@ const paragraphs = [
 function buildSample() {
   let text = "";
   const runs = [];
+  const contents = { id: "d3f6e9c2-4f50-4b72-8c83-9e1f2a3b4c5d", levels: [{ style: ListStyle.DECIMAL }] };
   const markers = [];
   for (const paragraph of paragraphs) {
     if (text.length > 0) text += "\n";
@@ -54,7 +55,7 @@ function buildSample() {
     text += paragraph.text;
     if (paragraph.style) runs.push({ startOffset: start, endOffset: text.length, ...paragraph.style });
     markers.push({
-      listStyle: paragraph.numbered ? ListStyle.DECIMAL : ListStyle.NONE,
+      list: paragraph.numbered ? contents.id : null,
       color: gray,
     });
   }
@@ -84,7 +85,7 @@ function buildSample() {
     altText: "Abstract landscape",
     payload: encoder.encode("abstract.png"),
   }];
-  return { text, runs, markers, inlineObjects, floatingObjects };
+  return { text, runs, markers, lists: [contents], inlineObjects, floatingObjects };
 }
 
 async function loadImage(name) {
@@ -105,6 +106,7 @@ async function loadEngine() {
 
 function show(textView, sample) {
   textView.styleRuns = sample.runs;
+  textView.lists = sample.lists;
   textView.listMarkers = sample.markers;
   textView.text = sample.text;
   textView.document.setInlineObjects(sample.inlineObjects);

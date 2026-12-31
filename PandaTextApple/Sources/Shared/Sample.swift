@@ -22,14 +22,17 @@ struct Style {
     var fontFamily: String?
 }
 
+private let contents = PandaTextList(id: UUID(), levels: [PandaTextListLevel(style: .decimal)])
+
 struct Sample {
     var text = ""
     var runs: [PandaTextStyleRun] = []
     var markers: [PandaTextListMarker] = []
+    var lists = [contents]
     var inlineObjects: [PandaTextInlineObject] = []
     var floatingObjects: [PandaTextFloatingObject] = []
 
-    mutating func add(_ paragraph: String, style: Style? = nil, listStyle: PandaTextListStyle = .none) {
+    mutating func add(_ paragraph: String, style: Style? = nil, isNumbered: Bool = false) {
         if !text.isEmpty {
             text += "\n"
         }
@@ -46,7 +49,7 @@ struct Sample {
                 backgroundStrokeWidth: style.backgroundStrokeWidth,
                 backgroundStrokeColor: style.backgroundStrokeColor, fontFamily: style.fontFamily))
         }
-        markers.append(PandaTextListMarker(color: gray, listStyle: listStyle))
+        markers.append(PandaTextListMarker(color: gray, list: isNumbered ? contents.id : nil))
     }
 }
 
@@ -72,9 +75,9 @@ func makeSample() -> Sample {
     sample.add("Contents", style: Style(
         size: 20, weight: 700, backgroundColor: highlight, backgroundTopEdge: .capHeight,
         backgroundBottomEdge: .baseline, backgroundExtent: 3, backgroundCornerRadius: 5))
-    sample.add("The Sonnets", style: Style(backgroundColor: highlight), listStyle: .decimal)
-    sample.add("Hamlet, Prince of Denmark", listStyle: .decimal)
-    sample.add("The Tempest", listStyle: .decimal)
+    sample.add("The Sonnets", style: Style(backgroundColor: highlight), isNumbered: true)
+    sample.add("Hamlet, Prince of Denmark", isNumbered: true)
+    sample.add("The Tempest", isNumbered: true)
     sample.add(sonnet)
     sample.add("君を夏の日にたとえようか。", style: Style(fontFamily: "Japanese"))
     sample.add("هل أقارنك بيوم صيفي؟")
@@ -106,6 +109,7 @@ func makeSample() -> Sample {
 extension PandaTextView {
     func show(_ sample: Sample) {
         styleRuns = sample.runs
+        lists = sample.lists
         listMarkers = sample.markers
         string = sample.text
         document.setInlineObjects(sample.inlineObjects)

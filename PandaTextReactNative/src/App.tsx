@@ -11,6 +11,7 @@ import {
   PathCommandKind,
   type PandaTextFloatingObjectInit,
   type PandaTextInlineObjectInit,
+  type PandaTextListInit,
   type PandaTextListMarkerInit,
   type PandaTextStyleRunInit,
   type PandaTextViewHandle,
@@ -22,6 +23,7 @@ const highlight = 0xffd60aff;
 const outline = 0x007affff;
 const waveId = 'b1f4c7a0-2d3e-4f50-8a61-7c9d0e1f2a3b';
 const abstractId = 'c2e5d8b1-3e4f-4a61-9b72-8d0e1f2a3b4c';
+const contentsId = 'd3f6e9c2-4f50-4b72-8c83-9e1f2a3b4c5d';
 
 const sonnet =
   'Shall I compare thee to a summer’s day? Thou art more lovely and more temperate. ' +
@@ -57,6 +59,7 @@ function buildSample() {
   let text = '';
   const styleRuns: PandaTextStyleRunInit[] = [];
   const listMarkers: PandaTextListMarkerInit[] = [];
+  const lists: PandaTextListInit[] = [{ id: contentsId, levels: [{ style: ListStyle.DECIMAL }] }];
   for (const paragraph of paragraphs) {
     if (text.length > 0) {
       text += '\n';
@@ -67,7 +70,7 @@ function buildSample() {
       styleRuns.push({ startOffset: start, endOffset: text.length, ...paragraph.style });
     }
     if (paragraph.numbered) {
-      listMarkers.push({ listStyle: ListStyle.DECIMAL, color: gray });
+      listMarkers.push({ list: contentsId, color: gray });
     } else {
       listMarkers.push({});
     }
@@ -101,7 +104,7 @@ function buildSample() {
       altText: 'Abstract landscape',
     },
   ];
-  return { text, styleRuns, listMarkers, inlineObjects, floatingObjects };
+  return { text, styleRuns, listMarkers, lists, inlineObjects, floatingObjects };
 }
 
 const sample = buildSample();
@@ -126,6 +129,7 @@ export default function App() {
           text={sample.text}
           styleRuns={sample.styleRuns}
           listMarkers={sample.listMarkers}
+          lists={sample.lists}
           fontSize={16}
           markerGap={6}
           insets={{ leading: 24, top: 24, trailing: 24, bottom: 24 }}

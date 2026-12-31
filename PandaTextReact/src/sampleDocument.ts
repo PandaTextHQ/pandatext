@@ -7,6 +7,7 @@ import {
   PathCommandKind,
   type PandaTextFloatingObjectInit,
   type PandaTextInlineObjectInit,
+  type PandaTextListInit,
   type PandaTextListMarkerInit,
   type PandaTextStyleRunInit,
 } from "@pandatext/core";
@@ -15,6 +16,7 @@ export interface SampleDocument {
   text: string;
   runs: PandaTextStyleRunInit[];
   markers: PandaTextListMarkerInit[];
+  lists: PandaTextListInit[];
   inlineObjects: PandaTextInlineObjectInit[];
   floatingObjects: PandaTextFloatingObjectInit[];
 }
@@ -56,6 +58,7 @@ const paragraphs: { text: string; style?: Omit<PandaTextStyleRunInit, "startOffs
 export function buildSampleDocument(): SampleDocument {
   let text = "";
   const runs: PandaTextStyleRunInit[] = [];
+  const contents = { id: "d3f6e9c2-4f50-4b72-8c83-9e1f2a3b4c5d", levels: [{ style: ListStyle.DECIMAL }] };
   const markers: PandaTextListMarkerInit[] = [];
   for (const paragraph of paragraphs) {
     if (text.length > 0) text += "\n";
@@ -63,7 +66,7 @@ export function buildSampleDocument(): SampleDocument {
     text += paragraph.text;
     if (paragraph.style) runs.push({ startOffset, endOffset: text.length, ...paragraph.style });
     markers.push({
-      listStyle: paragraph.numbered ? ListStyle.DECIMAL : ListStyle.NONE,
+      list: paragraph.numbered ? contents.id : null,
       color: gray,
     });
   }
@@ -93,7 +96,7 @@ export function buildSampleDocument(): SampleDocument {
     altText: "Abstract landscape",
     payload: encoder.encode("abstract.png"),
   }];
-  return { text, runs, markers, inlineObjects, floatingObjects };
+  return { text, runs, markers, lists: [contents], inlineObjects, floatingObjects };
 }
 
 async function loadImage(url: URL): Promise<HTMLImageElement> {
